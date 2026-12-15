@@ -5,7 +5,7 @@
 </h1>
 
 <p align="center">
-  <a href="https://pypi.org/project/ranno"><b>Ranno</b></a> is a lightweight Python Library that converts prompts into fully-functional Python scripts, scans dataset columns automatically, and runs code safely with automated rollback file protection.
+  <a href="https://pypi.org/project/ranno"><b>Ranno</b></a> is a lightweight Python Library that converts prompts into fully-functional Python scripts, scans dataset columns automatically, and runs code with automated rollback file protection for `data`.
 </p>
 
 <p align="center">
@@ -114,8 +114,8 @@ print(xp("Explain decorators", config=my_config))
 | **AI Code Generation** | Turns plain English prompts into full, runnable Python scripts using `gn()` |
 | **Instant Execution** | Runs AI-generated Python code directly inside local scope using `ex()` |
 | **Code Explanation** | Explains Python prompts or `.py` script files step-by-step using `xp()` |
-| **AI File Intelligence** | Auto-detects column names, types, and schemas of local CSV, Excel, or JSON files |
-| **Shadow Copy Integrity** | Creates a hidden `copy.` snapshot before execution; restores on failure |
+| **AI File Intelligence** | Auto-detects column names and preview rows of local CSV, Excel, or JSON files |
+| **Shadow Copy Integrity** | Creates a temporary `copy.<filename>` snapshot before execution; restores on failure |
 | **Ultra Minimalism** | Five functions (`gn`, `ex`, `xp`, `sv`, `cf`) is all you need - zero boilerplate |
 
 ---
@@ -125,11 +125,11 @@ print(xp("Explain decorators", config=my_config))
 | # | COMPONENT | DESCRIPTION | STACK |
 | :---: | :---: | :---: | :---: |
 | 1️⃣ | **Ranno SDK** | Client-side library handling data prep & execution | **_Python_**, **_Magika_**, **_Pandas_** |
-| 2️⃣ | **Ranno API** | Backend service for secure code generation | **_FastAPI_**, **_Hugging Face_**, **_Gemini_** |
+| 2️⃣ | **Ranno API** | Backend service for code generation and explanation | **_FastAPI_**, **_Hugging Face_**, **_Gemini_** |
 | 3️⃣ | [**Ranno Docs**](https://ranno.saptarshiroy.com) | Official documentation & web interface | **_Next.js_**, **_Fumadocs_**, **_Tailwind_**, **_Vercel_** |
 
 ---
 
 <p align="center">
-  Made with 🦖 by <a href="https://hirishi.in">Saptarshi Roy</a>
+  Made with 🦖 by <a href="https://saptarshiroy.com">Saptarshi Roy</a>
 </p>

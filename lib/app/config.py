@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 APP_NAME = "Ranno API"
-APP_VERSION = "0.5.0"
+APP_VERSION = "0.5.1"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"

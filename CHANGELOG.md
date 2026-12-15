@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-15
+
+### Added
+- Added a single-screen hero landing page (`/`) with `HomeLayout`, `InstallTabs` (`uv`, `pip`, `poetry`), interactive CTA, and `llms.txt` footer link.
+- Added a custom `404` page (`not-found.tsx`) using `MorphingText` and `InteractiveHoverButton`.
+- Added the `/docs` overview (`index.mdx`), `/docs/llms-txt` guide (`llms-txt.mdx`), and Vercel Speed Insights (`@vercel/speed-insights`).
+
+### Changed
+- Moved documentation routes to `/docs` (`src/app/docs/[[...slug]]`) and moved the MCP server endpoint from `/api/mcp` to `/mcp`.
+- Bumped `requires-python` to `>=3.10` and removed Python `3.8` / `3.9` classifiers in `pyproject.toml`.
+- Standardized `/generate` and `/explain` backend error prefix from `# AI Error:` to `# Error:` and removed `-r pyproject.toml` from `Dockerfile`.
+- Reused `AIResult` from `._gn` in `._xp` and made `.py` extension matching case-insensitive.
+- Updated `sitemap.ts` (removing dynamic `new Date()`), `layout.tsx` (`RootProvider`), docs, READMEs, and `SDK.md` for Python `>=3.10`, separate `openpyxl`/`xlrd` Excel install, `cf()` / `sv()` / `xp()` behavior, `@thesvg/react` brand icons, and `saptarshiroy.com` links.
+
+### Fixed
+- Combined `prompt` with file contents in `xp()` when `data` is provided.
+- Capped JSON previews to 5 rows (`.head(5)`), escaped `data` with `{data!r}`, and added `response.raise_for_status()` in `gn()` and `xp()`.
+- Guarded `ex()` against `# Error`, `# AI Error`, and `# No result found` before printing/executing, and restored `copy.<filename>` backups on `BaseException`.
+- Updated backend `generate_code()` to strip outer ```` ```py ```` / ```` ```python ```` / ```` ``` ```` fences cleanly.
+
+### Removed
+- Removed misleading `"safe-execution"` keyword from `pyproject.toml`.
+
 ## [0.5.0] - 2026-08-13
 
 ### Added

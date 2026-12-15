@@ -13,8 +13,7 @@ ENV PORT=7860 \
 RUN useradd -m -u 1000 user
 WORKDIR /home/user/app
 
-COPY pyproject.toml .
-RUN uv pip install --no-cache --system fastapi uvicorn openai python-dotenv -r pyproject.toml
+RUN uv pip install --no-cache --system fastapi uvicorn openai python-dotenv
 
 RUN chown -R user:user /home/user/app
 
