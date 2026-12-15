@@ -23,4 +23,4 @@ async def explain(request: PromptRequest):
         )
         return {"explanation": explanation}
     except Exception as e:
-        return {"explanation": f"# AI Error: {e!s}"}
+        return {"explanation": f"# Error: {e!s}"}

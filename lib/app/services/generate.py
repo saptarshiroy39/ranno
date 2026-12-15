@@ -1,3 +1,5 @@
+import re
+
 from openai import OpenAI
 
 from app.config import CHAT_MODEL, GEMINI_API_KEY, GEMINI_BASE_URL, SYSTEM_PROMPT, USER_PROMPT
@@ -26,5 +28,8 @@ def generate_code(prompt: str, api_key: str | None = None, model: str | None = N
         ],
     )
 
-    answer = response.choices[0].message.content or ""
-    return answer.replace("```python", "").replace("```", "").strip()
+    answer = (response.choices[0].message.content or "").strip()
+    if answer.startswith("```"):
+        answer = re.sub(r"^```(?:python|py)?[ \t]*\r?\n?", "", answer)
+        answer = re.sub(r"\r?\n?```$", "", answer)
+    return answer.strip()

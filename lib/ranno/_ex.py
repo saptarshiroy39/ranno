@@ -8,7 +8,7 @@ from ._gn import AIResult, gn
 def ex(prompt: str, data: str | None = None, config: dict | None = None) -> AIResult:
     code = gn(prompt, data, config)
 
-    if not code or code.startswith("# Error"):
+    if not code or code.startswith(("# Error", "# AI Error", "# No result found")):
         return code
 
     print(code)
@@ -26,7 +26,9 @@ def ex(prompt: str, data: str | None = None, config: dict | None = None) -> AIRe
             backup_path.unlink(missing_ok=True)
         return AIResult(code)
 
-    except Exception as e:
+    except BaseException as e:
         if backup_path and backup_path.exists():
             backup_path.replace(original_path)
+        if not isinstance(e, Exception):
+            raise
         return AIResult(f"# Error: {e}")

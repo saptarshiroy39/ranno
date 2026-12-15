@@ -23,4 +23,4 @@ async def generate(request: PromptRequest):
         )
         return {"code": clean_code}
     except Exception as e:
-        return {"code": f"# AI Error: {e!s}"}
+        return {"code": f"# Error: {e!s}"}

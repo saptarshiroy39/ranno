@@ -4,18 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ranno"
-version = "0.5.0"
+version = "0.5.1"
 description = "Instant code generation & execution from prompts."
 authors = [{name = "Saptarshi Roy"}]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = ["requests", "magika", "pandas"]
-keywords = ["ai", "code-generation", "execution", "gemini", "sdk", "agent", "safe-execution"]
+keywords = ["ai", "code-generation", "execution", "gemini", "sdk", "agent"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

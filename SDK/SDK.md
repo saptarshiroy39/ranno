@@ -166,7 +166,7 @@ print(explanation)
 
 ## `sv` - Saving Code to File
 
-- **File Persistence –** Writes a generated code string directly to a local file path in your current working directory.
+- **File Persistence –** Writes UTF-8 text to the target file path (overwriting if it exists; parent directories must already exist).
 
 ### API Signature
 

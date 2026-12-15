@@ -27,7 +27,7 @@ def gn(prompt: str, data: str | None = None, config: dict | None = None) -> AIRe
         elif label in ["excel", "xlsx", "xls"]:
             df, method = pd.read_excel(path, nrows=5), "read_excel"
         elif label == "json":
-            df, method = pd.read_json(path), "read_json"
+            df, method = pd.read_json(path).head(5), "read_json"
         else:
             return AIResult(f"# Error: Unsupported file type '{label}'")
 
@@ -37,7 +37,7 @@ def gn(prompt: str, data: str | None = None, config: dict | None = None) -> AIRe
             f"First 5 rows:\n{df.to_string()}\n\n"
             f"CRITICAL: Start code with:\n"
             f"import pandas as pd\n"
-            f"df = pd.{method}('{data}')\n\n"
+            f"df = pd.{method}({data!r})\n\n"
             f"Task: {prompt}"
         )
         return _send_request(context, config)
@@ -53,6 +53,7 @@ def _send_request(prompt: str, config: dict | None = None) -> AIResult:
             payload.update(config)
 
         response = requests.post(f"{BASE_URL}/generate", json=payload, timeout=30)
+        response.raise_for_status()
         code = response.json().get("code", "# No result found")
         return AIResult(code)
 
