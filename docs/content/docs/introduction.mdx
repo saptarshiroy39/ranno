@@ -1,0 +1,30 @@
+---
+title: What is Ranno?
+description: Instant code generation & execution from natural language prompts.
+icon: Book
+---
+
+`ranno` is a lightweight Python library that translates plain English instructions into Python code, inspects local data schemas automatically, and executes or explains code with minimal boilerplate.
+
+## Key Features
+
+- **Silent Code Generation** - Translate natural language prompts into runnable Python code with [`gn()`](./gn.mdx), returning an `AIResult` string wrapper that suppresses noisy auto-prints in notebooks and REPLs.
+- **Direct Execution** - Generate and run Python scripts directly inside your caller's global scope with [`ex()`](./ex.mdx).
+- **Code Explanation** - Generate step-by-step markdown explanations for prompts or local `.py` script files using [`xp()`](./xp.mdx).
+- **File Persistence** - Save generated Python code directly to a local file path with [`sv()`](./sv.mdx).
+- **Custom Configuration** - Override the hosted default backend (`gemini-3.1-flash-lite`) with your own Gemini API key and model ID via [`cf()`](./cf.mdx).
+- **File Schema Intelligence** - Auto-detects local `CSV`, `Excel`, and `JSON` files with `magika` and `pandas` to include column schemas and row previews in the prompt context.
+
+<Callout title="Data Privacy & Shadow Copy" type="info">
+  `ranno` inspects datasets locally to build a column and preview summary instead of uploading raw CSV/Excel files, and `ex()` creates temporary `copy.<filename>` backups to restore original files automatically if execution fails.
+</Callout>
+
+## API Summary
+
+| Function | Purpose | Data Input (`data` / Target) | Returns |
+| --- | --- | --- | --- |
+| [`gn()`](./gn.mdx) | Silent code generation | Optional `CSV` / `Excel` / `JSON` | `AIResult` |
+| [`ex()`](./ex.mdx) | Generate and execute code | Optional `CSV` / `Excel` / `JSON` | `AIResult` |
+| [`xp()`](./xp.mdx) | Explain prompt or script | Optional `.py` file | `AIResult` |
+| [`sv()`](./sv.mdx) | Write code string to file | Target file path (`name`) | `None` |
+| [`cf()`](./cf.mdx) | Build custom Gemini config | - | `dict` |

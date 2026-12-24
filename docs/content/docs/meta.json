@@ -1,0 +1,22 @@
+{
+  "title": "Ranno",
+  "pages": [
+    "---Getting Started---",
+    "overview",
+    "introduction",
+    "installation",
+    "---API Reference---",
+    "gn",
+    "ex",
+    "xp",
+    "sv",
+    "cf",
+    "---AI Resources---",
+    "mcp",
+    "[FileText][LLMs.txt](/llms.txt)",
+    "---Information---",
+    "author",
+    "changelog",
+    "resources"
+  ]
+}

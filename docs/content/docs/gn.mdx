@@ -1,0 +1,76 @@
+---
+title: gn() - Code Generation
+description: Generate Python code silently from natural language prompts.
+icon: Code
+---
+
+- **Silent Generation** - Translates prompts into valid Python code, returning a custom `AIResult` string wrapper that overrides `__repr__` to suppress automatic prints in Jupyter notebooks or Python REPLs.
+- **File Auto-Detection** - Scans local files (CSV, Excel, JSON) using `magika` and `pandas` to extract column schemas and preview rows automatically into the AI context.
+
+<Callout title="Supported data Formats" type="info">
+  `gn()` and [`ex()`](./ex.mdx) accept local `CSV`, `Excel` (`.xls` / `.xlsx`), and `JSON` files (reading only column names and up to the first 5 rows locally). [`xp()`](./xp.mdx) accepts local `.py` script files.
+</Callout>
+
+## Signature
+
+```python
+ranno.gn(prompt: str, data: Optional[str] = None, config: Optional[dict] = None) -> AIResult
+```
+
+Generates Python code based on a prompt. If a data file path is supplied, it includes the dataset columns and rows schema preview in the LLM context.
+
+## Parameters
+
+<TypeTable
+  type={{
+    prompt: {
+      description: "The natural language instruction.",
+      type: "str",
+      required: true,
+    },
+    data: {
+      description:
+        "File path to target CSV, Excel, or JSON dataset. Reads columns and preview rows automatically.",
+      type: "str | None",
+      default: "None",
+    },
+    config: {
+      description: "Optional Gemini request configurations.",
+      type: "dict | None",
+      default: "None",
+    },
+  }}
+/>
+
+## Returns
+
+`AIResult` - Subclass of `str` containing the generated code block. On network or unsupported-file errors, `gn()` returns `AIResult("# Error: ...")` instead of raising (check `code.startswith("# Error")`).
+
+## Usage
+
+### Basic Prompt
+
+```python title="Basic Prompt"
+from ranno import gn
+
+code = gn("Create a list of 10 dinosaurs")
+print(code)
+```
+
+### With Local Data
+
+```python title="Dataset Context"
+from ranno import gn
+
+dataset_code = gn("Find the average salary", data="employees.csv")
+print(dataset_code)
+```
+
+### With Custom Config
+
+```python title="Custom Config"
+from ranno import gn, cf
+
+my_config = cf(api_key="api_key", model="model_name")
+print(gn("Plot a sine wave", config=my_config))
+```

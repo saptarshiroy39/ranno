@@ -1,0 +1,74 @@
+---
+title: ex() - Direct Execution
+description: Generate and execute Python code directly in your local scope.
+icon: Terminal2
+---
+
+- **Scope Propagation** - Executes generated Python code directly within the caller's global namespace (`sys._getframe(1).f_globals`), allowing it to read, write, and modify local variables inline while automatically printing the script to the console.
+- **Shadow Copy Integrity** - Protects local files when the `data` parameter is supplied by creating a temporary `copy.<filename>` backup, automatically replacing and restoring the original file if the script execution fails.
+
+<Callout title="Local Execution Scope" type="warn">
+  `ex()` executes generated Python code inside your active global namespace (`sys._getframe(1).f_globals`). Pass `data` when modifying local files so Shadow Copy rollback is active.
+</Callout>
+
+## Signature
+
+```python
+ranno.ex(prompt: str, data: Optional[str] = None, config: Optional[dict] = None) -> AIResult
+```
+
+Generates and executes the Python code in the caller's global namespace, printing code to stdout and returning it.
+
+## Parameters
+
+<TypeTable
+  type={{
+    prompt: {
+      description: "The natural language command.",
+      type: "str",
+      required: true,
+    },
+    data: {
+      description:
+        "File path to target CSV, Excel, or JSON dataset. Enables Shadow Copy rollback.",
+      type: "str | None",
+      default: "None",
+    },
+    config: {
+      description: "Optional configuration overrides.",
+      type: "dict | None",
+      default: "None",
+    },
+  }}
+/>
+
+## Returns
+
+`AIResult` - Subclass of `str` containing the executed code. On request or runtime failures, `ex()` restores any `copy.<filename>` backup and returns `AIResult("# Error: ...")` instead of raising (check `result.startswith("# Error")`).
+
+## Usage
+
+### Basic Prompt
+
+```python title="Basic Execution"
+from ranno import ex
+
+ex("print('Hello from Ranno execution context')")
+```
+
+### With Local Data
+
+```python title="Dataset Context"
+from ranno import ex
+
+ex("Plot salary vs department", data="employees.csv")
+```
+
+### With Custom Config
+
+```python title="Custom Config"
+from ranno import ex, cf
+
+my_config = cf(api_key="api_key", model="model_name")
+ex("Plot correlation heatmap", data="data.csv", config=my_config)
+```
