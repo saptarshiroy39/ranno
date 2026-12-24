@@ -1,0 +1,58 @@
+---
+title: cf() - Custom Configuration
+description: Build a custom API key and model configuration dictionary.
+icon: Settings
+---
+
+- **Request Configuration** - Generates a custom configuration dictionary containing your API key and model key to override defaults when passed to [`gn()`](./gn.mdx), [`ex()`](./ex.mdx), or [`xp()`](./xp.mdx).
+
+<Callout title="Optional for Hosted Default Backend" type="info">
+  `cf()` is optional. When `config` is omitted, requests use Ranno's hosted default backend (`gemini-3.1-flash-lite`) with no API key required. Because the backend targets Gemini's OpenAI-compatible endpoint, `cf(api_key=..., model=...)` expects a Gemini API key and Gemini model ID.
+</Callout>
+
+## Signature
+
+```python
+ranno.cf(api_key: str, model: str) -> dict
+```
+
+Saves model configuration parameters and returns them.
+
+## Parameters
+
+<TypeTable
+  type={{
+    api_key: {
+      description: "Provider API key.",
+      type: "str",
+      required: true,
+    },
+    model: {
+      description: "Target model key.",
+      type: "str",
+      required: true,
+    },
+  }}
+/>
+
+## Returns
+
+`dict` - A dictionary with configuration keys.
+
+## Usage
+
+```python title="cf() - API"
+from ranno import gn, ex, xp, cf
+
+# Configure custom credentials and model
+my_config = cf(api_key="api_key", model="model_name")
+
+# Run generation with custom config
+print(gn("Plot a sine wave", config=my_config))
+
+# Run execution with custom config
+ex("Plot correlation heatmap", data="data.csv", config=my_config)
+
+# Run explanation with custom config
+print(xp("Explain decorators", config=my_config))
+```

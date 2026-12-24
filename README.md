@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/saptarshiroy39/ranno/refs/heads/main/web/public/Ranno.svg" alt="🦖" width="128">
+  <img src="https://raw.githubusercontent.com/saptarshiroy39/ranno/refs/heads/main/docs/public/Ranno.svg" alt="🦖" width="128">
   <br>
   <b>Ranno</b>
 </h1>
@@ -126,7 +126,7 @@ print(xp("Explain decorators", config=my_config))
 | :---: | :---: | :---: | :---: |
 | 1️⃣ | **Ranno SDK** | Client-side library handling data prep & execution | **_Python_**, **_Magika_**, **_Pandas_** |
 | 2️⃣ | **Ranno API** | Backend service for secure code generation | **_FastAPI_**, **_Hugging Face_**, **_Gemini_** |
-| 3️⃣ | **Ranno Docs** | Official documentation & web interface | **_Next.js_**, **_Tailwind_**, **_Vercel_** |
+| 3️⃣ | [**Ranno Docs**](https://ranno.saptarshi.roy) | Official documentation & web interface | **_Next.js_**, **_Fumadocs_**, **_Tailwind_**, **_Vercel_** |
 
 ---
 

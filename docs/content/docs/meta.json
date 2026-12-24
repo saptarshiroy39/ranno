@@ -1,0 +1,20 @@
+{
+  "title": "Ranno",
+  "pages": [
+    "---Getting Started---",
+    "overview",
+    "introduction",
+    "installation",
+    "mcp",
+    "---API Reference---",
+    "gn",
+    "ex",
+    "xp",
+    "sv",
+    "cf",
+    "---Information---",
+    "author",
+    "changelog",
+    "resources"
+  ]
+}

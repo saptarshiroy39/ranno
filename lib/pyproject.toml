@@ -30,7 +30,7 @@ server = ["fastapi[standard]", "openai", "python-dotenv"]
 [project.urls]
 "Repository" = "https://github.com/saptarshiroy39/ranno"
 "Homepage" = "https://pypi.org/project/ranno"
-"Documentation" = "https://ranno.hirishi.in"
+"Documentation" = "https://ranno.saptarshi.roy"
 "Changelog" = "https://github.com/saptarshiroy39/ranno/blob/main/CHANGELOG.md"
 "Bug Tracker" = "https://github.com/saptarshiroy39/ranno/issues"
 

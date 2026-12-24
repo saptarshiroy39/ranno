@@ -1,0 +1,48 @@
+---
+title: sv() - Saving Code to File
+description: Write generated Python code directly to a local file.
+icon: DeviceFloppy
+---
+
+- **File Persistence** - Writes the generated code block directly to a local file path in your current working directory.
+
+## Signature
+
+```python
+ranno.sv(code: str, name: str) -> None
+```
+
+Writes a code string directly into a target file path.
+
+## Parameters
+
+<TypeTable
+  type={{
+    code: {
+      description: "The Python code block.",
+      type: "str",
+      required: true,
+    },
+    name: {
+      description: "The target file path name.",
+      type: "str",
+      required: true,
+    },
+  }}
+/>
+
+## Returns
+
+`None` - Returns `None`.
+
+## Usage
+
+```python title="sv() - API"
+from ranno import gn, sv
+
+# Generate code silently
+code = gn("Download image from URL")
+
+# Save it to a file
+sv(code, name="file.py")
+```

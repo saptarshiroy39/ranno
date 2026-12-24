@@ -1,0 +1,71 @@
+---
+title: xp() - Code Explanation
+description: Explain Python prompts or local .py script files step-by-step.
+icon: ThinkingHigh
+---
+
+- **Code & Script Explanation** - Analyzes Python prompts or `.py` script files and generates step-by-step markdown explanations.
+
+## Signature
+
+```python
+ranno.xp(prompt: str, data: Optional[str] = None, config: Optional[dict] = None) -> AIResult
+```
+
+Explains Python code or script files in clear step-by-step markdown format.
+
+## Parameters
+
+<TypeTable
+  type={{
+    prompt: {
+      description: "The natural language instruction or code description.",
+      type: "str",
+      required: true,
+    },
+    data: {
+      description:
+        "File path to target .py script file. Reads script contents automatically.",
+      type: "str | None",
+      default: "None",
+    },
+    config: {
+      description: "Optional configuration overrides.",
+      type: "dict | None",
+      default: "None",
+    },
+  }}
+/>
+
+## Returns
+
+`AIResult` - Subclass of `str` containing the explanation. On network or unsupported-file errors, `xp()` returns `AIResult("# Error: ...")` instead of raising (check `result.startswith("# Error")`).
+
+## Usage
+
+### Basic Prompt
+
+```python title="Basic Explanation"
+from ranno import xp
+
+explanation = xp("Explain how quicksort works in Python")
+print(explanation)
+```
+
+### With Local Script
+
+```python title="Script File Context"
+from ranno import xp
+
+file_explanation = xp("Explain this script", data="script.py")
+print(file_explanation)
+```
+
+### With Custom Config
+
+```python title="Custom Config"
+from ranno import xp, cf
+
+my_config = cf(api_key="api_key", model="model_name")
+xp("Explain decorators", config=my_config)
+```
