@@ -1,8 +1,8 @@
 {
   "title": "Ranno",
   "pages": [
+    "index",
     "---Getting Started---",
-    "overview",
     "introduction",
     "installation",
     "---API Reference---",
@@ -13,7 +13,7 @@
     "cf",
     "---AI Resources---",
     "mcp",
-    "[FileText][LLMs.txt](/llms.txt)",
+    "llms-txt",
     "---Information---",
     "author",
     "changelog",

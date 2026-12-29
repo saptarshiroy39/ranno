@@ -6,6 +6,22 @@ icon: History
 
 All notable changes to `ranno` follow [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Also available in [CHANGELOG.md](https://github.com/saptarshiroy39/ranno/blob/main/CHANGELOG.md) on GitHub.
 
+## [0.5.1] - 2026-12-15
+
+**Changed**
+- Bumped `requires-python` to `>=3.10` and removed Python `3.8` / `3.9` classifiers in `pyproject.toml`.
+- Standardized `/generate` and `/explain` backend error prefix from `# AI Error:` to `# Error:` and removed `-r pyproject.toml` from `Dockerfile`.
+- Reused `AIResult` from `._gn` in `._xp` and made `.py` extension matching case-insensitive.
+
+**Fixed**
+- Combined `prompt` with file contents in `xp()` when `data` is provided.
+- Capped JSON previews to 5 rows (`.head(5)`), escaped `data` with `{data!r}`, and added `response.raise_for_status()` in `gn()` and `xp()`.
+- Guarded `ex()` against `# Error`, `# AI Error`, and `# No result found` before printing/executing, and restored `copy.<filename>` backups on `BaseException`.
+- Updated backend `generate_code()` to strip outer ```` ```py ```` / ```` ```python ```` / ```` ``` ```` fences cleanly.
+
+**Removed**
+- Removed `"safe-execution"` keyword from `pyproject.toml`.
+
 ## [0.5.0] - 2026-08-13
 
 **Added**

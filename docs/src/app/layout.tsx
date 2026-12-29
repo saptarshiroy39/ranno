@@ -1,10 +1,11 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { GeistSerif } from "geist/font/serif";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Figlet from "@/components/Figlet";
-import { Providers } from "@/components/Providers";
+import { RootProvider } from "fumadocs-ui/provider/next";
 import { appName, siteUrl } from "@/lib/shared";
 import "./global.css";
 
@@ -23,34 +24,16 @@ export const metadata: Metadata = {
     default: appName,
     template: `%s | ${appName}`,
   },
-  description: "Instant Code Gen & Execution from Prompts",
+  description:
+    "Prompt-driven Python library to generate, execute, save, and explain Python code.",
   applicationName: appName,
-  keywords: [
-    "Ranno",
-    "ranno.saptarshiroy.com",
-    "https://ranno.saptarshiroy.com",
-    "Python Library",
-    "Code Generation",
-    "Python",
-    "PyPI",
-    "Python Package",
-    "Python Package Index",
-    "AI Code Execution",
-    "AI",
-    "NLP",
-    "Gemini",
-    "Saptarshi Roy",
-    "saptarshiroy39",
-    "hirishi",
-    "hirishi.in",
-    "https://hirishi.in",
-  ],
   robots: "index, follow",
   creator: "Saptarshi Roy",
-  authors: [{ name: "Saptarshi Roy", url: "https://hirishi.in" }],
+  authors: [{ name: "Saptarshi Roy", url: "https://saptarshiroy.com" }],
   openGraph: {
     title: appName,
-    description: "Instant Code Gen & Execution from Prompts",
+    description:
+      "Prompt-driven Python library to generate, execute, save, and explain Python code.",
     url: siteUrl,
     siteName: appName,
     locale: "en_US",
@@ -59,7 +42,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: appName,
-    description: "Instant Code Gen & Execution from Prompts",
+    description:
+      "Prompt-driven Python library to generate, execute, save, and explain Python code.",
     site: "@saptarshiroy39",
     creator: "@saptarshiroy39",
   },
@@ -82,10 +66,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col font-sans">
-        <Providers>
+        <RootProvider>
           <Figlet />
           {children}
-        </Providers>
+        </RootProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

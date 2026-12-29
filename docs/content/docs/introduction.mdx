@@ -16,7 +16,7 @@ icon: Book
 - **File Schema Intelligence** - Auto-detects local `CSV`, `Excel`, and `JSON` files with `magika` and `pandas` to include column schemas and row previews in the prompt context.
 
 <Callout title="Data Privacy & Shadow Copy" type="info">
-  `ranno` inspects datasets locally to build a column and preview summary instead of uploading raw CSV/Excel files, and `ex()` creates temporary `copy.<filename>` backups to restore original files automatically if execution fails.
+  `ranno` inspects datasets locally, sending column names and up to 5 preview rows instead of the full CSV, Excel, or JSON file, and `ex()` creates temporary `copy.<filename>` backups to restore the `data` file automatically if execution fails.
 </Callout>
 
 ## API Summary
