@@ -8,13 +8,13 @@ icon: Code
 - **File Auto-Detection** - Scans local files (CSV, Excel, JSON) using `magika` and `pandas` to extract column schemas and preview rows automatically into the AI context.
 
 <Callout title="Supported data Formats" type="info">
-  `gn()` and [`ex()`](./ex.mdx) accept local `CSV`, `Excel` (`.xls` / `.xlsx`), and `JSON` files (reading only column names and up to the first 5 rows locally). [`xp()`](./xp.mdx) accepts local `.py` script files.
+  `gn()` and [`ex()`](./ex.mdx) accept local `CSV`, `Excel` (`.xls` / `.xlsx`), and `JSON` files (reading only column names and up to the first 5 rows locally). Excel support requires installing `openpyxl` (`.xlsx`) or `xlrd` (`.xls`) separately. [`xp()`](./xp.mdx) accepts local `.py` script files.
 </Callout>
 
 ## Signature
 
 ```python
-ranno.gn(prompt: str, data: Optional[str] = None, config: Optional[dict] = None) -> AIResult
+ranno.gn(prompt: str, data: str | None = None, config: dict | None = None) -> AIResult
 ```
 
 Generates Python code based on a prompt. If a data file path is supplied, it includes the dataset columns and rows schema preview in the LLM context.
@@ -44,7 +44,7 @@ Generates Python code based on a prompt. If a data file path is supplied, it inc
 
 ## Returns
 
-`AIResult` - Subclass of `str` containing the generated code block. On network or unsupported-file errors, `gn()` returns `AIResult("# Error: ...")` instead of raising (check `code.startswith("# Error")`).
+`AIResult` - Subclass of `str` containing the generated code block. On request, backend, or unsupported-file errors, `gn()` returns `AIResult("# Error: ...")` instead of raising (check `code.startswith("# Error")`). If the backend response omits `code`, it returns `AIResult("# No result found")`.
 
 ## Usage
 
@@ -55,6 +55,24 @@ from ranno import gn
 
 code = gn("Create a list of 10 dinosaurs")
 print(code)
+```
+
+```bash title="Output"
+dinosaurs = [
+    "Tyrannosaurus Rex",
+    "Triceratops",
+    "Velociraptor",
+    "Stegosaurus",
+    "Brachiosaurus",
+    "Spinosaurus",
+    "Allosaurus",
+    "Diplodocus",
+    "Ankylosaurus",
+    "Parasaurolophus"
+]
+
+for dinosaur in dinosaurs:
+    print(dinosaur)
 ```
 
 ### With Local Data

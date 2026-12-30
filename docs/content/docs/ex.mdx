@@ -14,7 +14,7 @@ icon: Terminal2
 ## Signature
 
 ```python
-ranno.ex(prompt: str, data: Optional[str] = None, config: Optional[dict] = None) -> AIResult
+ranno.ex(prompt: str, data: str | None = None, config: dict | None = None) -> AIResult
 ```
 
 Generates and executes the Python code in the caller's global namespace, printing code to stdout and returning it.
@@ -44,7 +44,7 @@ Generates and executes the Python code in the caller's global namespace, printin
 
 ## Returns
 
-`AIResult` - Subclass of `str` containing the executed code. On request or runtime failures, `ex()` restores any `copy.<filename>` backup and returns `AIResult("# Error: ...")` instead of raising (check `result.startswith("# Error")`).
+`AIResult` - Subclass of `str` containing the executed code. On request, backend, or runtime failures, `ex()` restores any `copy.<filename>` backup for `data` and returns `AIResult("# Error: ...")` instead of raising (check `result.startswith("# Error")`). It also skips execution on `# AI Error` and `# No result found` responses.
 
 ## Usage
 
@@ -54,6 +54,11 @@ Generates and executes the Python code in the caller's global namespace, printin
 from ranno import ex
 
 ex("print('Hello from Ranno execution context')")
+```
+
+```bash title="Output"
+print('Hello from Ranno execution context')
+Hello from Ranno execution context
 ```
 
 ### With Local Data
